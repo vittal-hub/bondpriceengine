@@ -139,3 +139,42 @@ QuantLib parity on 400 random bonds, and benchmarks.
   the main thread only 23% busy, but each item cost 1.8× more CPU time than when run alone:
   the bottleneck is the 15 W hybrid laptop CPU (clock reduction under all-core load and
   efficiency cores), not the architecture. Reported as such in the benchmark report.
+- The before/after throughputs above (53 → 111, 18 → 45) were measured on battery power
+  (see #10). Each pair was measured under the same conditions, so the ratios hold, but the
+  absolute values are not the reported results.
+
+### 10. Benchmarks run without checking the machine's power state — Phase 5
+
+- **What the AI did:** ran every benchmark without checking the machine's power state, and
+  first explained results that swung up to 5× between identical runs as JIT warm-up noise.
+- **Actual cause:** the laptop was on battery (40%) and the CPU was held at its 1.3 GHz base
+  clock with turbo off (`Win32_Battery`, `% Processor Performance` = 100).
+- **Fix:** every number recorded on battery was discarded. The final runs were made on AC
+  power in best-performance mode (`% Processor Performance` 132–179%). On AC, single-thread
+  pricing measured ~4× faster than on battery.
+
+### 11. The HTTP benchmark's "wall time" was still quantized — Phase 5
+
+- **What the AI wrote:** after noticing that autocannon reports duration in whole seconds,
+  the AI timed each run from the start until autocannon's completion callback.
+- **Flaw:** autocannon only notices that it has finished on its 1-second ticker, so the
+  callback is also late. Every 100- and 1,000-item run measured almost exactly 1.0 s
+  (99 and 990 items/s), which was an artefact of the ticker, not a throughput.
+- **How it was caught:** reading the final results. Three different modes of very different
+  cost cannot all take exactly 1.01 s.
+- **Fix:** wall time now runs from the start to the last `response` event
+  (`benchmarks/http-bench.ts`). These runs were redone.
+
+### 12. Server reported "listening" and exited 0 when its port was taken — Phase 6
+
+- **What the AI wrote:** `src/server.ts` called `app.listen(port, host, () => log('listening'))`.
+- **Flaw:** Express 5 reports a listen failure such as `EADDRINUSE` by calling this same
+  callback with the error, instead of throwing. The callback ignored its argument, logged
+  "bond pricing engine listening", and the process then exited with code 0 because nothing
+  was keeping it alive. A port conflict looked like a clean shutdown.
+- **How it was caught:** while taking README screenshots, the freshly started server kept
+  exiting. A dev server the AI had started in Phase 4 still held the port, and it answered
+  the health check, which hid the problem.
+- **Fix:** log the error at `fatal` level and exit 1. The regression test
+  `tests/integration/server-start.test.ts` occupies a port and asserts exit code 1; it fails
+  on the old code.
