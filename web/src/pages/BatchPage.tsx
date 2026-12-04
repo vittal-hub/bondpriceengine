@@ -47,7 +47,7 @@ export function BatchPage() {
       const items = Array.isArray(parsed) ? parsed : (parsed as { items?: unknown[] }).items;
       if (!Array.isArray(items)) throw new Error('Expected a JSON array of price requests, or {"items": [...]}');
       const started = performance.now();
-      setResponse(await api.batch(items));
+      setResponse(await api.batch(items, 'SUMMARY')); // the table shows no cash flows, so skip them
       setWallMs(performance.now() - started);
     } catch (e) {
       setError(e instanceof SyntaxError ? new Error(`Invalid JSON: ${e.message}`) : e);

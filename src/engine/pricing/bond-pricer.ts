@@ -19,7 +19,7 @@ import type { Bond } from '../instruments/bond.js';
 import { generateSchedule, type CashFlow, type Schedule } from '../schedule/schedule-generator.js';
 import { accruedInterest, type AccruedInterest } from './accrued.js';
 import { gridPosition } from './period-time.js';
-import { presentValueAtYield, type TimedCashFlows } from './present-value.js';
+import { presentValueAtYield, priceAndSlopeAtYield, timedCashFlows, type TimedCashFlows } from './present-value.js';
 import { riskMeasures, type RiskMeasures } from './risk.js';
 import { solveDecreasing, yieldBounds, type SolverOptions } from './yield-solver.js';
 
@@ -35,6 +35,8 @@ export interface PreparedBond extends TimedCashFlows {
   readonly schedule: Schedule;
   /** Cash flows whose accrual period ends after settlement. */
   readonly futureFlows: readonly CashFlow[];
+  /** Years from settlement to each flow (periods / frequency), precomputed. */
+  readonly years: readonly Decimal[];
   readonly accrued: AccruedInterest;
 }
 
@@ -96,9 +98,8 @@ export function prepareBond(bond: Bond, settlementDate: LocalDate, context: Pric
     settlementDate,
     schedule,
     futureFlows,
-    periods,
-    steps,
-    amounts: futureFlows.map((cf) => cf.total),
+    ...timedCashFlows(futureFlows.map((cf) => cf.total), periods, steps),
+    years: periods.map((t) => t.div(bond.frequency)),
     accrued,
   };
 }
@@ -119,7 +120,7 @@ export function valueAtYield(prepared: PreparedBond, annualYieldInput: DecimalIn
     (cf, i): DiscountedCashFlow => ({
       ...cf,
       periodsFromSettlement: prepared.periods[i]!,
-      yearsFromSettlement: prepared.periods[i]!.div(bond.frequency),
+      yearsFromSettlement: prepared.years[i]!,
       discountFactor: pv.discountFactors[i]!,
       presentValue: pv.presentValues[i]!,
     }),
@@ -200,10 +201,7 @@ export function solvePreparedYield(
   solverOptions?: SolverOptions,
 ): YieldSolution {
   const { bond } = prepared;
-  const priceAt = (y: Decimal) => {
-    const pv = presentValueAtYield(prepared, y, bond.frequency);
-    return { value: pv.presentValue, derivative: pv.firstDerivative };
-  };
+  const priceAt = (y: Decimal) => priceAndSlopeAtYield(prepared, y, bond.frequency);
   const solution = solveDecreasing(
     priceAt,
     targetDirty,

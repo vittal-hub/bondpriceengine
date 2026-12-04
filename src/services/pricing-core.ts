@@ -54,23 +54,24 @@ export function executePriceItem(item: ResolvedPriceItem, deps: CoreDependencies
   const settlement = LocalDate.parse(item.settlementDate);
   const context = { calendar, schedule };
 
+  const full = item.detail === 'FULL';
   let output: PriceOutput;
   if (item.pricing.method === 'YIELD') {
     const valuation = priceFromYield(bond, settlement, item.pricing.yield, context);
-    output = { valuation: formatValuation(valuation, bond, item.rounding), curve: null };
+    output = { valuation: formatValuation(valuation, bond, item.rounding, { cashFlows: full }), curve: null };
   } else {
     const snapshot = deps.snapshotByHash(item.pricing.snapshotHash);
     const spreadBps = new Decimal(item.pricing.spreadBps);
     const result = priceFromCurve(bond, settlement, snapshot, item.pricing.curveId, spreadBps.div(10_000), context);
     const f = item.rounding.factorDecimals;
     output = {
-      valuation: formatValuation(result.valuation, bond, item.rounding),
+      valuation: formatValuation(result.valuation, bond, item.rounding, { cashFlows: full }),
       curve: {
         snapshotId: result.snapshotId,
         curveId: result.curveId,
         curveDate: result.curveDate.toString(),
         spreadBps: spreadBps.toString(),
-        cashFlows: result.curveCashFlows.map((cf) => ({
+        cashFlows: !full ? undefined : result.curveCashFlows.map((cf) => ({
           paymentDate: cf.paymentDate.toString(),
           yearsFromCurveDate: cf.yearsFromCurveDate.toFixed(f),
           zeroRate: cf.zeroRate.toFixed(f),

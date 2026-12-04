@@ -71,7 +71,12 @@ export function createApp(container: Container): express.Express {
     res.json({ status: 'ok', engineVersion: ENGINE_VERSION, persistence: repos.kind, workerThreads: batch.threads });
   });
   api.get('/v1/metrics', (_req, res) => {
-    res.json({ ...metrics.snapshot(), scheduleCache: scheduleCache.stats(), workerPool: batch.stats() });
+    res.json({
+      ...metrics.snapshot(),
+      // Workers keep their own caches (per-request hits appear in metadata.scheduleCache).
+      scheduleCache: { ...scheduleCache.stats(), scope: batch.threads > 0 ? 'main thread only; workers cache separately' : 'all pricing' },
+      workerPool: batch.stats(),
+    });
   });
   api.get('/v1/reference', (_req, res) => {
     res.json({
@@ -114,7 +119,7 @@ export function createApp(container: Container): express.Express {
       return parsed.success ? (parsed.data as PriceRequest) : parsed.error;
     });
     const valid = checked.flatMap((c, index) => (c instanceof Error ? [] : [{ index, request: c }]));
-    const outcome = valid.length > 0 ? await pricing.batch(valid.map((v) => v.request)) : null;
+    const outcome = valid.length > 0 ? await pricing.batch(valid.map((v) => v.request), body.detail ?? 'FULL') : null;
     const results = new Array(checked.length);
     valid.forEach((v, i) => (results[v.index] = { ...outcome!.results[i]!, index: v.index }));
     checked.forEach((c, index) => {

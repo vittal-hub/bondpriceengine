@@ -53,14 +53,18 @@ export interface ResolvedPriceItem {
   settlementDate: string;
   pricing: { method: 'YIELD'; yield: NumericInput } | { method: 'CURVE'; snapshotHash: string; curveId: string; spreadBps: NumericInput };
   rounding: RoundingPolicy;
+  /** FULL includes every cash flow; SUMMARY returns prices, yield and risk only. */
+  detail: ResultDetail;
 }
+
+export type ResultDetail = 'FULL' | 'SUMMARY';
 
 export interface CurveDetails {
   snapshotId: string;
   curveId: string;
   curveDate: string;
   spreadBps: string;
-  cashFlows: { paymentDate: string; yearsFromCurveDate: string; zeroRate: string; discountFactor: string; presentValue: string }[];
+  cashFlows?: { paymentDate: string; yearsFromCurveDate: string; zeroRate: string; discountFactor: string; presentValue: string }[];
 }
 
 /** Deterministic: identical inputs always give an identical PriceOutput. */

@@ -113,3 +113,29 @@ QuantLib parity on 400 random bonds, and benchmarks.
 - **Review-tool bug:** the AI's screenshot script set the dark theme and then changed only the
   URL hash, which does not reload the page, so the "dark mode" screenshot was actually light.
   Spotted by reading the screenshot (toggle still said "Dark"); the script now reloads.
+
+### 9. Performance assumptions that measurement disproved — Phase 5
+
+- **Over-optimistic cost model.** The AI planned the benchmarks from the Phase 2 spike (one
+  10-year semi-annual bond, 15 flows, ~0.3-0.9 ms). Random out-of-sample bonds average ~55
+  future flows (monthly bonds up to 180), so pricing measured ~2 ms p50 and the first engine
+  benchmark run overran its 10-minute budget. Fixed by measuring per-flow cost and sizing
+  the scenarios from data.
+- **Wasted work in AI-written hot paths**, found by the benchmark, fixed, and re-verified by
+  the full test suite (QuantLib parity unchanged):
+  - every Newton iteration computed full detail (per-flow arrays, convexity sums) although
+    the solver only needs price and slope → `priceAndSlopeAtYield` (~5 vs ~10 decimal ops
+    per flow); YTM throughput 53 → 111 per second;
+  - curve pricing at a known spread called `exp()` twice per flow (curve factor, then a
+    separate spread factor) → one combined exponent; curve throughput 18 → 45 per second.
+- **Weak benchmark method.** A 50-iteration warm-up let JIT compilation and CPU clock ramp-up
+  leak into small-size results (runs of the same scenario ranged 35-187/s). Now a 1.5 s
+  time-based warm-up, 5 runs, median and min-max reported.
+- **Unmeasured payload cost.** Batch results always carried every cash flow (~13 KB per
+  bond: 53.5 MB for 4,000 bonds) — found by a diagnostic measuring main-thread utilisation
+  and result size. Added `detail: "SUMMARY"` for batches; `FULL` remains the default so
+  batch results still equal single-price results.
+- **Worker scaling diagnosed, not guessed.** With 4 workers, average parallelism was 3.4 and
+  the main thread only 23% busy, but each item cost 1.8× more CPU time than when run alone:
+  the bottleneck is the 15 W hybrid laptop CPU (clock reduction under all-core load and
+  efficiency cores), not the architecture. Reported as such in the benchmark report.

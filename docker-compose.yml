@@ -1,0 +1,15 @@
+# One command:  docker compose up --build
+# Builds the image, runs the sample evaluation (printed to the logs), then serves the
+# API + dashboard at http://localhost:8080 (or $APP_PORT). In-memory storage; for MongoDB add the override:
+#   docker compose -f docker-compose.yml -f docker-compose.mongo.yml up --build
+services:
+  app:
+    build: .
+    image: yubi-bond-pricing-engine:local
+    ports:
+      - "${APP_PORT:-8080}:8080"   # host port; override if 8080 is taken: APP_PORT=8088 docker compose up --build
+    environment:
+      WORKER_THREADS: "4"
+      LOG_LEVEL: info
+      MARKET_DATA_MAX_AGE_DAYS: "7"
+    restart: "no"

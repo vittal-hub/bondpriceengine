@@ -1,0 +1,13 @@
+node_modules
+web/node_modules
+dist
+web/dist
+coverage
+.venv
+.git
+.github
+.vscode
+*.log
+.env
+benchmarks/results/*.tmp.json
+tools/build/node_modules

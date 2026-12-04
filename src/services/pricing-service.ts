@@ -24,9 +24,9 @@ import { ENGINE_VERSION } from '../version.js';
 import type { BatchService } from './batch-service.js';
 import type { CalendarRegistry } from './calendar-registry.js';
 import { hashOf } from './canonical.js';
-import { ServiceError, toErrorBody } from './errors.js';
+import { PricingItemError, ServiceError, toErrorBody } from './errors.js';
 import type { MarketDataMetadata, MarketDataService } from './market-data-service.js';
-import { executePriceItem, resolveRounding, type CoreDependencies } from './pricing-core.js';
+import { resolveRounding } from './pricing-core.js';
 import type { ScheduleCache } from './schedule-cache.js';
 import type {
   BatchItemResult,
@@ -35,6 +35,7 @@ import type {
   PriceOutput,
   PriceRequest,
   ResolvedPriceItem,
+  ResultDetail,
   SpreadRequest,
   YieldRequest,
 } from './types.js';
@@ -66,15 +67,9 @@ export interface PricingServiceDeps {
 
 export class PricingService {
   private readonly clock: () => Date;
-  private readonly core: CoreDependencies;
 
   constructor(private readonly deps: PricingServiceDeps) {
     this.clock = deps.clock ?? (() => new Date());
-    this.core = {
-      calendars: deps.calendars,
-      scheduleCache: deps.scheduleCache,
-      snapshotByHash: (hash) => deps.marketData.byHash(hash),
-    };
   }
 
   // ---- term sheets -------------------------------------------------------------------
@@ -106,8 +101,13 @@ export class PricingService {
   // ---- pricing -----------------------------------------------------------------------
 
   async price(request: PriceRequest): Promise<Envelope<PriceOutput>> {
-    const { item, marketData } = await this.resolve(request, 0);
-    const { result: output, timing } = executePriceItem(item, this.core);
+    const { item, marketData, snapshotPayload } = await this.resolve(request, 0);
+    const priced = await this.deps.batch.runOne(
+      item,
+      marketData && snapshotPayload ? { hash: marketData.contentHash, payload: snapshotPayload } : null,
+    );
+    if (priced.status === 'ERROR') throw new PricingItemError(priced.error);
+    const { result: output, timing } = priced;
     const metadata = {
       ...this.metadata(hashOf({ type: 'PRICE', ...hashableItem(item), snapshotId: marketData?.snapshotId ?? null }), marketData, timing.computeMicros),
       scheduleCache: timing.scheduleCache,
@@ -191,7 +191,7 @@ export class PricingService {
 
   // ---- batch -------------------------------------------------------------------------
 
-  async batch(items: readonly PriceRequest[]) {
+  async batch(items: readonly PriceRequest[], detail: ResultDetail = 'FULL') {
     if (items.length === 0) throw new ServiceError('VALIDATION_ERROR', 400, 'A batch needs at least one item');
     if (items.length > this.deps.maxBatchSize) {
       throw new ServiceError('BATCH_TOO_LARGE', 413, `Batch of ${items.length} exceeds the limit of ${this.deps.maxBatchSize}`, {
@@ -207,7 +207,7 @@ export class PricingService {
     await Promise.all(
       items.map(async (request, index) => {
         try {
-          const { item, snapshotPayload, marketData } = await this.resolve(request, index);
+          const { item, snapshotPayload, marketData } = await this.resolve(request, index, detail);
           if (snapshotPayload && marketData) snapshots.set(marketData.contentHash, snapshotPayload);
           resolved.push(item);
         } catch (error) {
@@ -250,11 +250,11 @@ export class PricingService {
     return stored.payload;
   }
 
-  private async resolve(request: PriceRequest, index: number) {
+  private async resolve(request: PriceRequest, index: number, detail: ResultDetail = 'FULL') {
     if (typeof request !== 'object' || request === null) throw new ServiceError('VALIDATION_ERROR', 400, 'Each item must be an object');
     const bond = await this.resolveBond(request);
     const rounding = resolveRounding(request.rounding);
-    const base = { index, ...(request.requestId === undefined ? {} : { requestId: request.requestId }), bond, settlementDate: request.settlementDate, rounding };
+    const base = { index, ...(request.requestId === undefined ? {} : { requestId: request.requestId }), bond, settlementDate: request.settlementDate, rounding, detail };
     const pricing = request.pricing;
     if (pricing?.method === 'YIELD') {
       return { item: { ...base, pricing: { method: 'YIELD' as const, yield: pricing.yield } }, marketData: null, snapshotPayload: null };
@@ -289,7 +289,7 @@ function hashableItem(item: ResolvedPriceItem) {
     item.pricing.method === 'YIELD'
       ? { method: 'YIELD', yield: new Decimal(String(item.pricing.yield)).toString() }
       : { ...item.pricing, spreadBps: new Decimal(String(item.pricing.spreadBps)).toString() };
-  return { engineVersion: ENGINE_VERSION, bond: item.bond, settlementDate: item.settlementDate, pricing, rounding: item.rounding };
+  return { engineVersion: ENGINE_VERSION, bond: item.bond, settlementDate: item.settlementDate, pricing, rounding: item.rounding, detail: item.detail };
 }
 
 function historyFor(

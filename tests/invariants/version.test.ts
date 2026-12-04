@@ -14,4 +14,12 @@ describe('versioning', () => {
       expect(range, `${name} must be pinned`).toMatch(/^\d+\.\d+\.\d+$/);
     }
   });
+
+  it('the Docker compile toolchain (tools/build) pins the same versions as the root package', () => {
+    const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')) as { devDependencies: Record<string, string> };
+    const root = read('../../package.json').devDependencies;
+    for (const [name, version] of Object.entries(read('../../tools/build/package.json').devDependencies)) {
+      expect(version, name).toBe(root[name]);
+    }
+  });
 });

@@ -68,7 +68,8 @@ export interface FormattedValuation {
   dirtyAmount: string;
   accrual: { accrualStart: string; accrualEnd: string; daysAccrued: number; yearFraction: string };
   risk: { macaulayDuration: string; modifiedDuration: string; convexity: string; dv01: string };
-  cashFlows: FormattedCashFlow[];
+  /** Omitted when formatted with { cashFlows: false } (batch SUMMARY detail). */
+  cashFlows?: FormattedCashFlow[];
   bond: Record<string, unknown>;
   rounding: RoundingPolicy & { mode: 'HALF_EVEN'; reconciliation: 'dirty = clean + accrued (after rounding)' };
 }
@@ -77,6 +78,7 @@ export function formatValuation(
   valuation: BondValuation,
   bond: Bond,
   policy: RoundingPolicy = DEFAULT_ROUNDING,
+  options: { cashFlows: boolean } = { cashFlows: true },
 ): FormattedValuation {
   const { priceDecimals: p, amountDecimals: a, yieldDecimals: y, riskDecimals: r, factorDecimals: f } = policy;
 
@@ -110,7 +112,7 @@ export function formatValuation(
       convexity: str(valuation.risk.convexity, r),
       dv01: str(valuation.risk.dv01, r),
     },
-    cashFlows: valuation.cashFlows.map((cf) => {
+    cashFlows: !options.cashFlows ? undefined : valuation.cashFlows.map((cf) => {
       const coupon = fixed(cf.coupon, a);
       const principal = fixed(cf.principal, a);
       return {

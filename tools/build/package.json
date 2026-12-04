@@ -1,0 +1,10 @@
+{
+  "name": "bond-engine-build-toolchain",
+  "private": true,
+  "description": "Compile-only toolchain for the Docker image: just TypeScript and the type packages the server needs. Versions must equal the root package.json (enforced by tests/invariants/version.test.ts).",
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

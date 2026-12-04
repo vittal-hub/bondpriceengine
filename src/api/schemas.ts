@@ -101,6 +101,8 @@ export const cashFlowRequestSchema = z
 /** Items are validated individually by the service so one malformed item fails alone. */
 export const batchRequestSchema = z.strictObject({
   description: z.string().max(500).optional(),
+  /** SUMMARY omits per-item cash flows (~13 KB each): recommended for large batches. */
+  detail: z.enum(['FULL', 'SUMMARY']).optional(),
   items: z.array(z.unknown()).min(1),
 });
 

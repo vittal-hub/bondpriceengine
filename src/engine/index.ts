@@ -47,7 +47,13 @@ export { generateSchedule, type CashFlow, type Schedule } from './schedule/sched
 export { accruedInterest, type AccruedInterest } from './pricing/accrued.js';
 export { periodicDiscountBase, discountFactors } from './pricing/discount.js';
 export { gridPosition } from './pricing/period-time.js';
-export { presentValueAtYield, type PresentValueResult, type TimedCashFlows } from './pricing/present-value.js';
+export {
+  presentValueAtYield,
+  priceAndSlopeAtYield,
+  timedCashFlows,
+  type PresentValueResult,
+  type TimedCashFlows,
+} from './pricing/present-value.js';
 export { riskMeasures, type RiskMeasures } from './pricing/risk.js';
 export {
   solveDecreasing,

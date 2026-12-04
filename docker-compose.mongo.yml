@@ -1,0 +1,22 @@
+# Optional persistence: market snapshots, term sheets and pricing history survive restarts.
+#   docker compose -f docker-compose.yml -f docker-compose.mongo.yml up --build
+services:
+  mongo:
+    image: mongo:8.0.15@sha256:f4d54619262ae3bc6a0a8efbebcef970b87b8ad70697479a75ce308a6f400158
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/bond_engine
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:

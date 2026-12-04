@@ -62,7 +62,7 @@ export const api = {
     call<{ result: { yield: string; iterations: number; valuation: Valuation }; metadata: Metadata }>('POST', '/v1/yield', body),
   spread: (body: { bond: BondInput; settlementDate: string; price: string; priceType: 'CLEAN' | 'DIRTY'; snapshotId: string; curveId: string; allowStaleMarketData?: boolean }) =>
     call<{ result: { zSpreadBps: string; iterations: number; valuation: Valuation }; metadata: Metadata }>('POST', '/v1/spread', body),
-  batch: (items: unknown[]) => call<BatchResponse>('POST', '/v1/batch/price', { items }),
+  batch: (items: unknown[], detail: 'FULL' | 'SUMMARY' = 'FULL') => call<BatchResponse>('POST', '/v1/batch/price', { items, detail }),
   history: (limit = 100) => call<HistoryRecord[]>('GET', `/v1/pricing-history?limit=${limit}`),
   estimate: (observations: { price: string; quantity: string }[]) => call<ElasticityEstimate>('POST', '/v1/demand/estimate', { observations }),
   clearing: (body: unknown) => call<ClearingResponse>('POST', '/v1/demand/clearing', body),

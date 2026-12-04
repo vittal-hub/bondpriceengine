@@ -32,15 +32,26 @@ export interface ErrorBody {
   details?: Record<string, unknown>;
 }
 
+/** An error raised while pricing on a worker thread, carried back as its serialised body. */
+export class PricingItemError extends Error {
+  override readonly name = 'PricingItemError';
+
+  constructor(readonly body: ErrorBody) {
+    super(body.message);
+  }
+}
+
 /** Engine errors are all caused by the request's content, so they map to 422 Unprocessable. */
 export function errorStatus(error: unknown): number {
   if (error instanceof ServiceError) return error.status;
   if (error instanceof EngineError) return 422;
+  if (error instanceof PricingItemError) return error.body.code === 'INTERNAL_ERROR' ? 500 : 422;
   return 500;
 }
 
 /** Converts any thrown value into a safe body. Unknown errors never leak internals. */
 export function toErrorBody(error: unknown): ErrorBody {
+  if (error instanceof PricingItemError) return error.body;
   if (error instanceof ServiceError || error instanceof EngineError) {
     const details = Object.keys(error.details).length > 0 ? { ...error.details } : undefined;
     return { code: error.code, message: error.message, ...(details ? { details } : {}) };

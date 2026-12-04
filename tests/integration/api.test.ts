@@ -211,6 +211,18 @@ describe('POST /api/v1/batch/price', () => {
     expect(res.body.results[0].result.valuation.bondId).toBe('SAMPLE-GSEC-7.10-2034');
   });
 
+  it('SUMMARY detail omits cash flows but reports identical prices', async () => {
+    const items = [priceByYield('SAMPLE-SDL-7.45-2036'), priceByCurve('SAMPLE-ZERO-2029', 'INR-GSEC', '20')];
+    const full = await request(h.app).post('/api/v1/batch/price').send({ items }).expect(200);
+    const summary = await request(h.app).post('/api/v1/batch/price').send({ items, detail: 'SUMMARY' }).expect(200);
+    for (let i = 0; i < items.length; i++) {
+      const { cashFlows: _dropped, ...rest } = full.body.results[i].result.valuation;
+      expect(summary.body.results[i].result.valuation).toEqual(rest);
+    }
+    expect(summary.body.results[1].result.curve.cashFlows).toBeUndefined();
+    expect(JSON.stringify(summary.body).length).toBeLessThan(JSON.stringify(full.body).length / 3);
+  });
+
   it('a batch of only invalid items still returns per-item errors', async () => {
     const res = await request(h.app).post('/api/v1/batch/price').send({ items: [{ junk: true }, 42] }).expect(200);
     expect(res.body.summary).toMatchObject({ total: 2, failed: 2 });

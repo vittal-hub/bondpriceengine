@@ -7,3 +7,4 @@ coverage/
 web/node_modules/
 web/dist/
 benchmarks/results/*.tmp.json
+tools/build/node_modules/

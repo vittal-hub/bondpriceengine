@@ -8,6 +8,7 @@
  * --bonds      term sheets to register, so requests can use "bondId"
  * --snapshots  market-data snapshots (array or single object) for CURVE pricing
  * --no-sample  do not preload the sample bonds/snapshots
+ * --summary    omit per-item cash flows from the output (much smaller for large files)
  * Exit code: 0 if every item priced, 2 if any item failed, 1 on a fatal error.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -48,7 +49,7 @@ async function main(): Promise<number> {
     const items = (Array.isArray(raw) ? raw : raw.items) as PriceRequest[];
     if (!Array.isArray(items)) throw new Error('Input must be an array of price requests or {"items": [...]}');
 
-    const outcome = await container.pricing.batch(items);
+    const outcome = await container.pricing.batch(items, args.has('summary') ? 'SUMMARY' : 'FULL');
     const rows = outcome.results.map((r) =>
       r.status === 'OK'
         ? [r.index, r.requestId ?? '', r.result.valuation.bondId, r.result.curve ? 'CURVE' : 'YIELD', r.result.valuation.cleanPrice, r.result.valuation.accruedInterest, r.result.valuation.dirtyPrice, r.result.valuation.yield, r.result.valuation.risk.modifiedDuration]

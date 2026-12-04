@@ -64,8 +64,10 @@ interface CurveSetup {
   /** tᵢ − t_settle: the sensitivity of each flow to the spread. */
   readonly taus: readonly Decimal[];
   readonly zeroRates: readonly Decimal[];
-  /** DF(tᵢ, 0) / DF(t_settle, 0). */
-  readonly baseFactors: readonly Decimal[];
+  readonly tSettle: Decimal;
+  readonly zeroRateSettle: Decimal;
+  /** DF(tᵢ, 0) / DF(t_settle, 0), computed lazily: only the Z-spread solver needs it. */
+  readonly baseFactors: () => readonly Decimal[];
 }
 
 function setup(bond: Bond, settlement: LocalDate, snapshot: MarketSnapshot, curveId: string, context: PricingContext): CurveSetup {
@@ -79,9 +81,8 @@ function setup(bond: Bond, settlement: LocalDate, snapshot: MarketSnapshot, curv
   const prepared = prepareBond(bond, settlement, context);
   const yearsFrom = (date: LocalDate) => actual365Fixed.yearFraction(snapshot.asOf, date);
   const tSettle = yearsFrom(settlement);
-  const settleFactor = curveDiscountFactor(curve, tSettle);
-
   const times = prepared.futureFlows.map((cf) => yearsFrom(maxDate(cf.paymentDate, settlement)));
+  let base: Decimal[] | null = null;
   return {
     prepared,
     curve,
@@ -89,17 +90,40 @@ function setup(bond: Bond, settlement: LocalDate, snapshot: MarketSnapshot, curv
     times,
     taus: times.map((t) => t.minus(tSettle)),
     zeroRates: times.map((t) => zeroRateAt(curve, t)),
-    baseFactors: times.map((t) => curveDiscountFactor(curve, t).div(settleFactor)),
+    tSettle,
+    zeroRateSettle: zeroRateAt(curve, tSettle),
+    baseFactors: () => {
+      if (!base) {
+        const settleFactor = curveDiscountFactor(curve, tSettle);
+        base = times.map((t) => curveDiscountFactor(curve, t).div(settleFactor));
+      }
+      return base;
+    },
   };
 }
 
-function dirtyAtSpread(s: CurveSetup, spread: Decimal): { value: Decimal; derivative: Decimal; pvs: Decimal[]; factors: Decimal[] } {
+/**
+ * Dirty value at a spread. `direct` (one known spread): each factor is a single
+ * exp(−(zᵢ+s)·tᵢ + (z_s+s)·t_settle), i.e. one exp per flow. Otherwise (inside the Z-spread
+ * solver, where the spread changes every iteration) the spread-free factor is reused and
+ * only exp(−s·τᵢ) is recomputed.
+ */
+function dirtyAtSpread(
+  s: CurveSetup,
+  spread: Decimal,
+  direct = false,
+): { value: Decimal; derivative: Decimal; pvs: Decimal[]; factors: Decimal[] } {
   let value = ZERO;
   let derivative = ZERO;
   const pvs: Decimal[] = [];
   const factors: Decimal[] = [];
-  for (let i = 0; i < s.baseFactors.length; i++) {
-    const factor = spread.isZero() ? s.baseFactors[i]! : s.baseFactors[i]!.times(spread.times(s.taus[i]!).neg().exp());
+  const settleExponent = direct ? s.zeroRateSettle.plus(spread).times(s.tSettle) : ZERO;
+  for (let i = 0; i < s.prepared.amounts.length; i++) {
+    const factor = direct
+      ? s.zeroRates[i]!.plus(spread).times(s.times[i]!).neg().plus(settleExponent).exp()
+      : spread.isZero()
+        ? s.baseFactors()[i]!
+        : s.baseFactors()[i]!.times(spread.times(s.taus[i]!).neg().exp());
     const pv = s.prepared.amounts[i]!.times(factor);
     factors.push(factor);
     pvs.push(pv);
@@ -110,7 +134,7 @@ function dirtyAtSpread(s: CurveSetup, spread: Decimal): { value: Decimal; deriva
 }
 
 function finish(s: CurveSetup, spread: Decimal): CurveValuation {
-  const { value, pvs, factors } = dirtyAtSpread(s, spread);
+  const { value, pvs, factors } = dirtyAtSpread(s, spread, true);
   const equivalent = solvePreparedYield(s.prepared, value);
   return {
     snapshotId: s.snapshot.id,

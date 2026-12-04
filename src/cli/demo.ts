@@ -72,7 +72,7 @@ async function main(): Promise<number> {
       'dirty = clean + accrued for every result',
     );
     check(
-      ok.every((r) => r.result.valuation.cashFlows.filter((cf) => Number(cf.principal) > 0).length === 1),
+      ok.every((r) => (r.result.valuation.cashFlows ?? []).filter((cf) => Number(cf.principal) > 0).length === 1),
       'principal repaid exactly once in every schedule',
     );
     const rerun = await container.pricing.batch([...portfolio.items].reverse());

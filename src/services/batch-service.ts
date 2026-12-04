@@ -62,6 +62,17 @@ export class BatchService {
     return this.pool ? this.options.threads : 0;
   }
 
+  /**
+   * Prices one item on a worker when the pool exists. Single API requests use this so that
+   * concurrent requests spread over all cores instead of queueing on the main thread.
+   * Same executeBatchItems() as everywhere else, so the result is identical to inline pricing.
+   */
+  async runOne(item: ResolvedPriceItem, snapshot: { hash: string; payload: MarketSnapshotInput } | null): Promise<BatchItemResult> {
+    if (!this.pool) return executeBatchItems([item], this.inlineDeps)[0]!;
+    const task: WorkerTask = { items: [item], snapshots: snapshot ? { [snapshot.hash]: snapshot.payload } : {} };
+    return ((await this.pool.run(task)) as BatchItemResult[])[0]!;
+  }
+
   async run(items: readonly ResolvedPriceItem[], snapshots: ReadonlyMap<string, MarketSnapshotInput>): Promise<BatchItemResult[]> {
     if (!this.pool || items.length < this.inlineThreshold) {
       return executeBatchItems(items, this.inlineDeps);

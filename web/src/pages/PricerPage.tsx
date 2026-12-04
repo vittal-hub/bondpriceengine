@@ -73,7 +73,7 @@ export function PricerPage() {
       // Price/yield curve: ±300 bp around the (equivalent) yield, one batch call.
       const center = Number(response.result.valuation.yield);
       const yields = Array.from({ length: 25 }, (_, i) => Math.max(-0.01, center + (i - 12) * 0.0025));
-      const batch = await api.batch(yields.map((y) => ({ bond: inline, settlementDate, pricing: { method: 'YIELD', yield: y.toFixed(6) } })));
+      const batch = await api.batch(yields.map((y) => ({ bond: inline, settlementDate, pricing: { method: 'YIELD', yield: y.toFixed(6) } })), 'SUMMARY');
       const p0 = Number(response.result.valuation.cleanPrice);
       const dirty0 = Number(response.result.valuation.dirtyPrice);
       const md = Number(response.result.valuation.risk.modifiedDuration);
