@@ -15,7 +15,10 @@ export type EngineErrorCode =
   | 'MISSING_REFERENCE_PERIOD'
   | 'SCHEDULE_GENERATION_FAILED'
   | 'NO_BUSINESS_DAY'
-  | 'SOLVER_FAILED';
+  | 'SOLVER_FAILED'
+  | 'INVALID_MARKET_DATA'
+  | 'MARKET_DATA_MISSING'
+  | 'INVALID_DEMAND_DATA';
 
 export class EngineError extends Error {
   override readonly name = 'EngineError';

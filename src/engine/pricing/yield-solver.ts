@@ -1,5 +1,6 @@
 /**
- * Solves P(y) = target for the yield y.
+ * Solves P(x) = target for a strictly decreasing, convex price function: the yield
+ * (domain (−f, ∞)) or the Z-spread over a curve. Described below for the yield.
  *
  * Why a solution exists and is unique: for strictly positive cash flows, P(y) is
  * continuous and strictly decreasing on (−f, ∞), tends to +∞ as y → −f and to 0 as
@@ -51,13 +52,22 @@ export const DEFAULT_SOLVER_OPTIONS: SolverOptions = Object.freeze({
   stepTolerance: new Decimal('1e-13'),
 });
 
-/** Yields above 1,000,000% are treated as "no economically meaningful solution". */
-const MAX_YIELD = new Decimal(10_000);
+export interface SolverBounds {
+  /** Exclusive lower bound; the price is assumed to exceed any target there (−f for a yield). */
+  readonly lower: Decimal;
+  /** Values above this are "no economically meaningful solution". */
+  readonly upper: Decimal;
+}
 
-export function solveYield(
-  priceAt: (y: Decimal) => PriceAndSlope,
+/** Yields above 1,000,000% are treated as "no economically meaningful solution". */
+export function yieldBounds(frequency: CouponFrequency): SolverBounds {
+  return { lower: new Decimal(-frequency), upper: new Decimal(10_000) };
+}
+
+export function solveDecreasing(
+  priceAt: (x: Decimal) => PriceAndSlope,
   target: Decimal,
-  frequency: CouponFrequency,
+  bounds: SolverBounds,
   initialGuess: Decimal,
   options: SolverOptions = DEFAULT_SOLVER_OPTIONS,
 ): SolverResult {
@@ -68,9 +78,9 @@ export function solveYield(
 
   // lo: exclusive lower bound with P(lo) > target (P → +∞ at the domain limit −f).
   // hi: lowest evaluated yield with P(hi) < target, or null if none seen yet.
-  let lo = new Decimal(-frequency);
+  let lo = bounds.lower;
   let hi: Decimal | null = null;
-  let y = initialGuess.greaterThan(lo) && initialGuess.lessThan(MAX_YIELD) ? initialGuess : new Decimal(0);
+  let y = initialGuess.greaterThan(lo) && initialGuess.lessThan(bounds.upper) ? initialGuess : new Decimal(0);
 
   for (let iteration = 1; iteration <= options.maxIterations; iteration++) {
     const { value, derivative } = priceAt(y);
@@ -95,10 +105,10 @@ export function solveYield(
       // far was above target), step further right.
       next = hi ? lo.plus(hi).div(2) : y.plus(Decimal.max(1, y.abs()));
     }
-    if (next.greaterThan(MAX_YIELD)) {
-      throw new EngineError('SOLVER_FAILED', `Price ${target} is too low: it implies a yield above ${MAX_YIELD}`);
+    if (next.greaterThan(bounds.upper)) {
+      throw new EngineError('SOLVER_FAILED', `Price ${target} is too low: it implies a value above ${bounds.upper}`);
     }
     y = next;
   }
-  throw new EngineError('SOLVER_FAILED', `Yield solver did not converge in ${options.maxIterations} iterations`);
+  throw new EngineError('SOLVER_FAILED', `Solver did not converge in ${options.maxIterations} iterations`);
 }

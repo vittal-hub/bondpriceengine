@@ -21,7 +21,7 @@ import { accruedInterest, type AccruedInterest } from './accrued.js';
 import { gridPosition } from './period-time.js';
 import { presentValueAtYield, type TimedCashFlows } from './present-value.js';
 import { riskMeasures, type RiskMeasures } from './risk.js';
-import { solveYield, type SolverOptions } from './yield-solver.js';
+import { solveDecreasing, yieldBounds, type SolverOptions } from './yield-solver.js';
 
 export interface PricingContext {
   readonly calendar: HolidayCalendar;
@@ -190,12 +190,27 @@ export function yieldFromPrice(
   const prepared = prepareBond(bond, settlementDate, context);
   const quoted = pricePer100.times(bond.faceValue).div(HUNDRED);
   const targetDirty = priceType === 'CLEAN' ? quoted.plus(prepared.accrued.amount) : quoted;
+  return solvePreparedYield(prepared, targetDirty, solverOptions);
+}
 
+/** Yield that reproduces a target dirty amount (in currency, for the bond's face value). */
+export function solvePreparedYield(
+  prepared: PreparedBond,
+  targetDirty: Decimal,
+  solverOptions?: SolverOptions,
+): YieldSolution {
+  const { bond } = prepared;
   const priceAt = (y: Decimal) => {
     const pv = presentValueAtYield(prepared, y, bond.frequency);
     return { value: pv.presentValue, derivative: pv.firstDerivative };
   };
-  const solution = solveYield(priceAt, targetDirty, bond.frequency, approximateYield(prepared, targetDirty), solverOptions);
+  const solution = solveDecreasing(
+    priceAt,
+    targetDirty,
+    yieldBounds(bond.frequency),
+    approximateYield(prepared, targetDirty),
+    solverOptions,
+  );
 
   // Independent check of the solver's answer, using the valuation we return anyway.
   const valuation = valueAtYield(prepared, solution.root);

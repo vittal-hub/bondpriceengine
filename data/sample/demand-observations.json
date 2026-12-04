@@ -1,0 +1,174 @@
+{
+  "dataSource": "SIMULATED",
+  "generator": "scripts/generate-demand-sample.ts",
+  "seed": 20261204,
+  "trueModel": {
+    "elasticity": -2.8,
+    "scale": "995267926.384",
+    "noiseSd": 0.03
+  },
+  "bondId": "SAMPLE-CORP-AAA-8.45-2029",
+  "unit": "quantity = INR crore of face value bid; price = clean price per 100",
+  "observations": [
+    {
+      "price": "99.8636",
+      "quantity": "2448.36"
+    },
+    {
+      "price": "96.9709",
+      "quantity": "2639.92"
+    },
+    {
+      "price": "103.6876",
+      "quantity": "2223.75"
+    },
+    {
+      "price": "98.2965",
+      "quantity": "2660.49"
+    },
+    {
+      "price": "98.2792",
+      "quantity": "2676.57"
+    },
+    {
+      "price": "98.4596",
+      "quantity": "2704.04"
+    },
+    {
+      "price": "102.5681",
+      "quantity": "2428.57"
+    },
+    {
+      "price": "103.6821",
+      "quantity": "2196.91"
+    },
+    {
+      "price": "98.6922",
+      "quantity": "2677.39"
+    },
+    {
+      "price": "98.4792",
+      "quantity": "2649.93"
+    },
+    {
+      "price": "100.0147",
+      "quantity": "2382.26"
+    },
+    {
+      "price": "100.7079",
+      "quantity": "2522.38"
+    },
+    {
+      "price": "97.8827",
+      "quantity": "2765.53"
+    },
+    {
+      "price": "96.4729",
+      "quantity": "2734.61"
+    },
+    {
+      "price": "96.9407",
+      "quantity": "2572.69"
+    },
+    {
+      "price": "98.3200",
+      "quantity": "2503.68"
+    },
+    {
+      "price": "102.0880",
+      "quantity": "2299.34"
+    },
+    {
+      "price": "100.9352",
+      "quantity": "2463.60"
+    },
+    {
+      "price": "99.7106",
+      "quantity": "2530.73"
+    },
+    {
+      "price": "98.1072",
+      "quantity": "2641.82"
+    },
+    {
+      "price": "98.4755",
+      "quantity": "2653.59"
+    },
+    {
+      "price": "101.9675",
+      "quantity": "2359.78"
+    },
+    {
+      "price": "96.3690",
+      "quantity": "2708.83"
+    },
+    {
+      "price": "102.8077",
+      "quantity": "2358.79"
+    },
+    {
+      "price": "102.7676",
+      "quantity": "2318.45"
+    },
+    {
+      "price": "99.3269",
+      "quantity": "2458.62"
+    },
+    {
+      "price": "98.3567",
+      "quantity": "2494.72"
+    },
+    {
+      "price": "96.4612",
+      "quantity": "2880.11"
+    },
+    {
+      "price": "97.4598",
+      "quantity": "2689.17"
+    },
+    {
+      "price": "101.5537",
+      "quantity": "2432.60"
+    },
+    {
+      "price": "102.3439",
+      "quantity": "2295.60"
+    },
+    {
+      "price": "103.8367",
+      "quantity": "2169.91"
+    },
+    {
+      "price": "101.1220",
+      "quantity": "2478.03"
+    },
+    {
+      "price": "102.6652",
+      "quantity": "2467.81"
+    },
+    {
+      "price": "102.1444",
+      "quantity": "2361.51"
+    },
+    {
+      "price": "103.8559",
+      "quantity": "2303.04"
+    },
+    {
+      "price": "101.6833",
+      "quantity": "2426.53"
+    },
+    {
+      "price": "103.3147",
+      "quantity": "2258.24"
+    },
+    {
+      "price": "103.5280",
+      "quantity": "2289.66"
+    },
+    {
+      "price": "103.0134",
+      "quantity": "2295.77"
+    }
+  ]
+}

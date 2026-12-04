@@ -49,7 +49,14 @@ export { periodicDiscountBase, discountFactors } from './pricing/discount.js';
 export { gridPosition } from './pricing/period-time.js';
 export { presentValueAtYield, type PresentValueResult, type TimedCashFlows } from './pricing/present-value.js';
 export { riskMeasures, type RiskMeasures } from './pricing/risk.js';
-export { solveYield, DEFAULT_SOLVER_OPTIONS, type SolverOptions, type SolverResult } from './pricing/yield-solver.js';
+export {
+  solveDecreasing,
+  yieldBounds,
+  DEFAULT_SOLVER_OPTIONS,
+  type SolverBounds,
+  type SolverOptions,
+  type SolverResult,
+} from './pricing/yield-solver.js';
 export {
   prepareBond,
   valueAtYield,
@@ -69,3 +76,44 @@ export {
   type FormattedValuation,
   type FormattedCashFlow,
 } from './pricing/rounding.js';
+
+export {
+  createZeroCurve,
+  zeroRateAt,
+  curveDiscountFactor,
+  zeroCurveToJSON,
+  type ZeroCurve,
+  type ZeroCurveInput,
+  type CurvePillar,
+} from './market/zero-curve.js';
+export {
+  createMarketSnapshot,
+  getCurve,
+  marketSnapshotToJSON,
+  MARKET_DATA_SOURCES,
+  type MarketSnapshot,
+  type MarketSnapshotInput,
+  type MarketDataSource,
+} from './market/snapshot.js';
+export {
+  priceFromCurve,
+  zSpreadFromPrice,
+  type CurveValuation,
+  type CurveCashFlow,
+  type ZSpreadSolution,
+} from './pricing/curve-pricer.js';
+export { solvePreparedYield } from './pricing/bond-pricer.js';
+export {
+  arcElasticity,
+  clearingPrice,
+  createDemandModel,
+  demandAt,
+  demandYieldSensitivity,
+  estimateConstantElasticity,
+  parseObservations,
+  tCritical975,
+  MAX_OBSERVATIONS,
+  type ConstantElasticityDemand,
+  type DemandObservation,
+  type ElasticityEstimate,
+} from './elasticity/demand.js';

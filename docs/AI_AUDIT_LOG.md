@@ -66,3 +66,36 @@ QuantLib parity on 400 random bonds, and benchmarks.
   in self-review and corrected (the correct identity is `−D·f`, exactly `−D` for annual).
 - An import of a non-existent module (`types-guard.js`) and a fabricated constant in a test
   file; caught by `tsc` before running.
+
+### 5. Zero-variance check defeated by decimal rounding (elasticity estimator) — Phase 3
+
+- **What the AI wrote:** the OLS estimator rejected identical prices by checking
+  `Sxx.isZero()` on the computed sum of squared deviations of ln(price).
+- **Flaw:** with three identical prices, the mean of ln(P) is `3·ln(P)/3`, which rounds at
+  the 34th digit, so deviations were ~1e-33 and `Sxx ≈ 1e-66`, not zero. The check never
+  fired and the estimator divided by ~1e-66, returning a meaningless "elasticity".
+- **How it was caught:** a unit test asserting `INVALID_DEMAND_DATA` for identical prices.
+- **Fix:** test the raw prices for equality before taking logs (`src/engine/elasticity/demand.ts`).
+
+### 6. Non-deterministic fields placed inside the deterministic result — Phase 3
+
+- **What the AI wrote:** the pricing core returned `computeMicros` and `scheduleCache`
+  (HIT/MISS) inside `result`.
+- **Flaw:** those values differ between identical calls, contradicting the design rule that
+  `result` is byte-identical for identical inputs (and breaking batch-vs-single comparisons).
+- **How it was caught:** design review while writing the determinism integration test.
+- **Fix:** split into `PriceOutput` (deterministic) and `PriceTiming`; timing now lives in
+  `metadata` / per-item `timing`.
+
+### 7. Smaller Phase 3 errors
+
+- An integration-test assertion expected the demand-to-yield sensitivity to be negative;
+  the comment beside it correctly said "higher yield → lower price → more demand", and the
+  engine correctly returned a positive value. The test was wrong and was fixed to check the
+  exact chain-rule value.
+- The batch route would have returned 400 for a batch whose items were all malformed
+  (the service rejects empty batches) instead of per-item errors; fixed before running.
+- The strict batch schema rejected the sample portfolio file because of its `description`
+  key, found when posting the file to the compiled server; `description` is now allowed.
+- Vitest's default 10 s hook timeout made the concurrency suite flaky under full parallel
+  load (diagnosed from `Hook timed out in 10000ms`); hooks now get 60 s like tests.

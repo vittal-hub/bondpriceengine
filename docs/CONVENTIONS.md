@@ -65,6 +65,36 @@ from the left never overshoots, so bisection is needed only after one possible o
 Starting point: approximate-YTM formula. Typically 4–5 price evaluations. Every solved
 yield is re-priced and checked to 1e-20 relative.
 
+## Market data and curve pricing
+
+- A **snapshot** is a set of zero curves frozen as of one date, with a `source` label
+  (`SAMPLE`, `USER`, `VENDOR`). Snapshots are validated, content-hashed (SHA-256 of canonical
+  JSON) and **immutable**: re-posting an id with different content is a 409.
+- **Selection rule:** pricing names the snapshot id explicitly. The service never chooses
+  "the latest" snapshot and never substitutes a missing curve (`MARKET_DATA_MISSING`).
+  Settlement before the snapshot date is rejected; data older than
+  `MARKET_DATA_MAX_AGE_DAYS` (default 7) is rejected unless `allowStaleMarketData` is set,
+  which is echoed as `staleOverride: true`.
+- **Curves:** continuously-compounded zero rates at pillar tenors; linear interpolation on
+  zero rates, flat extrapolation. DF(t) = exp(−(z(t) + s)·t), t = ACT/365F years from the
+  snapshot date.
+- **Curve price:** dirty = Σ CFᵢ·DF(tᵢ, s)/DF(t_settle, s), discounting to the actual
+  payment date. The response also reports the equivalent street yield and its risk measures.
+- **Z-spread:** the constant s reproducing a market price; solved with the same safeguarded
+  Newton (dirty is decreasing and convex in s) and re-priced as a check.
+
+## Price elasticity of demand
+
+A separate demand model, linked to pricing but not part of the DCF formula.
+
+- **Model:** Q = A·P^ε (constant elasticity), P = clean price per 100.
+- **Estimation:** OLS of ln Q on ln P; reports ε, standard error, 95% CI (Student-t), R², n.
+  Fails on fewer than 3 observations, non-positive values or identical prices; flags ε ≥ 0.
+- **Clearing:** P* = (S/A)^(1/ε) for issue size S; the yield solver turns P* into a yield.
+- **Chain rule:** %ΔQ per unit yield = −ε × modified duration (positive: a higher yield
+  means a lower price and more demand).
+- All demand data shipped with the project is **SIMULATED** (`data/sample/demand-observations.json`).
+
 ## Input validation
 
 Convention fields are required (no silent defaults that could change the price).
@@ -80,4 +110,5 @@ Rejected: non-finite or non-numeric amounts, coupon rate < 0 or > 1 (catches "8.
 - ACT/ACT ISDA and 30/360 US with SIA February rules.
 - Floating-rate, amortising, callable/putable and inflation-linked bonds.
 - Official exchange holiday calendars: sample calendars only, supplied as data.
-- True-yield discounting to business-day-adjusted payment dates.
+- True-yield discounting to business-day-adjusted payment dates (curve pricing does use payment dates).
+- Curve interpolation other than linear-on-zero; curve bootstrapping from par instruments.

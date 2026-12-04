@@ -1,0 +1,165 @@
+{
+  "description": "SAMPLE evaluation portfolio: every sample bond priced by yield and off the sample curves.",
+  "items": [
+    {
+      "requestId": "gsec-yield",
+      "bondId": "SAMPLE-GSEC-7.10-2034",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0695"
+      }
+    },
+    {
+      "requestId": "gsec-curve",
+      "bondId": "SAMPLE-GSEC-7.10-2034",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-GSEC",
+        "spreadBps": "0"
+      }
+    },
+    {
+      "requestId": "aaa-yield",
+      "bondId": "SAMPLE-CORP-AAA-8.45-2029",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0752"
+      }
+    },
+    {
+      "requestId": "aaa-curve",
+      "bondId": "SAMPLE-CORP-AAA-8.45-2029",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-AAA",
+        "spreadBps": "10"
+      }
+    },
+    {
+      "requestId": "nbfc-yield",
+      "bondId": "SAMPLE-NBFC-AA-9.20-2028",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0865"
+      }
+    },
+    {
+      "requestId": "nbfc-curve",
+      "bondId": "SAMPLE-NBFC-AA-9.20-2028",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-AA",
+        "spreadBps": "35"
+      }
+    },
+    {
+      "requestId": "sdl-yield",
+      "bondId": "SAMPLE-SDL-7.45-2036",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0718"
+      }
+    },
+    {
+      "requestId": "sdl-curve",
+      "bondId": "SAMPLE-SDL-7.45-2036",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-GSEC",
+        "spreadBps": "40"
+      }
+    },
+    {
+      "requestId": "zero-yield",
+      "bondId": "SAMPLE-ZERO-2029",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0681"
+      }
+    },
+    {
+      "requestId": "zero-curve",
+      "bondId": "SAMPLE-ZERO-2029",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-GSEC",
+        "spreadBps": "0"
+      }
+    },
+    {
+      "requestId": "monthly-yield",
+      "bondId": "SAMPLE-MONTHLY-10.50-2027",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0990"
+      }
+    },
+    {
+      "requestId": "monthly-curve",
+      "bondId": "SAMPLE-MONTHLY-10.50-2027",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-AA",
+        "spreadBps": "250"
+      }
+    },
+    {
+      "requestId": "usd-yield",
+      "bondId": "SAMPLE-USD-4.25-2035",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0405"
+      }
+    },
+    {
+      "requestId": "usd-curve",
+      "bondId": "SAMPLE-USD-4.25-2035",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "USD-UST",
+        "spreadBps": "15"
+      }
+    },
+    {
+      "requestId": "eom-yield",
+      "bondId": "SAMPLE-EOM-7.80-2031",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "YIELD",
+        "yield": "0.0740"
+      }
+    },
+    {
+      "requestId": "eom-curve",
+      "bondId": "SAMPLE-EOM-7.80-2031",
+      "settlementDate": "2026-12-07",
+      "pricing": {
+        "method": "CURVE",
+        "snapshotId": "SAMPLE-2026-12-04",
+        "curveId": "INR-AAA",
+        "spreadBps": "-5"
+      }
+    }
+  ]
+}
