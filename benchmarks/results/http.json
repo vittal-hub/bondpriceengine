@@ -1,0 +1,173 @@
+{
+  "benchmark": "HTTP: single vs batch",
+  "environment": {
+    "node": "v22.21.0",
+    "platform": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "logicalCpus": 12,
+    "totalMemoryGb": 15.7,
+    "containerized": false,
+    "recordedAt": "2026-12-04T09:08:28.826Z"
+  },
+  "config": {
+    "serverWorkerThreads": 4,
+    "batchSize": 1000,
+    "bondGenerator": "randomBonds(seed=123)",
+    "note": "load generator and server share the same machine"
+  },
+  "results": [
+    {
+      "mode": "single /price",
+      "items": 100,
+      "requests": 100,
+      "connections": 16,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.09,
+      "itemsPerSec": 1127,
+      "requestLatencyMs": {
+        "mean": 12,
+        "p50": 12,
+        "p90": 16,
+        "p99": 28,
+        "max": 29
+      }
+    },
+    {
+      "mode": "batch FULL (≤1000/request)",
+      "items": 100,
+      "requests": 1,
+      "connections": 1,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.05,
+      "itemsPerSec": 1953,
+      "requestLatencyMs": {
+        "mean": 50,
+        "p50": 50,
+        "p90": 50,
+        "p99": 50,
+        "max": 50
+      }
+    },
+    {
+      "mode": "batch SUMMARY (≤1000/request)",
+      "items": 100,
+      "requests": 1,
+      "connections": 1,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.07,
+      "itemsPerSec": 1335,
+      "requestLatencyMs": {
+        "mean": 73,
+        "p50": 73,
+        "p90": 73,
+        "p99": 73,
+        "max": 73
+      }
+    },
+    {
+      "mode": "single /price",
+      "items": 1000,
+      "requests": 1000,
+      "connections": 16,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.82,
+      "itemsPerSec": 1226,
+      "requestLatencyMs": {
+        "mean": 12.03,
+        "p50": 12,
+        "p90": 17,
+        "p99": 23,
+        "max": 26
+      }
+    },
+    {
+      "mode": "batch FULL (≤1000/request)",
+      "items": 1000,
+      "requests": 1,
+      "connections": 1,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.43,
+      "itemsPerSec": 2324,
+      "requestLatencyMs": {
+        "mean": 429,
+        "p50": 429,
+        "p90": 429,
+        "p99": 429,
+        "max": 429
+      }
+    },
+    {
+      "mode": "batch SUMMARY (≤1000/request)",
+      "items": 1000,
+      "requests": 1,
+      "connections": 1,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 0.28,
+      "itemsPerSec": 3616,
+      "requestLatencyMs": {
+        "mean": 275,
+        "p50": 275,
+        "p90": 275,
+        "p99": 275,
+        "max": 275
+      }
+    },
+    {
+      "mode": "single /price",
+      "items": 10000,
+      "requests": 10000,
+      "connections": 16,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 5.5,
+      "itemsPerSec": 1819,
+      "requestLatencyMs": {
+        "mean": 8.17,
+        "p50": 7,
+        "p90": 13,
+        "p99": 21,
+        "max": 38
+      }
+    },
+    {
+      "mode": "batch FULL (≤1000/request)",
+      "items": 10000,
+      "requests": 10,
+      "connections": 2,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 4.01,
+      "itemsPerSec": 2493,
+      "requestLatencyMs": {
+        "mean": 796.5,
+        "p50": 787,
+        "p90": 893,
+        "p99": 906,
+        "max": 906
+      }
+    },
+    {
+      "mode": "batch SUMMARY (≤1000/request)",
+      "items": 10000,
+      "requests": 10,
+      "connections": 2,
+      "non2xx": 0,
+      "errors": 0,
+      "durationSec": 2.3,
+      "itemsPerSec": 4350,
+      "requestLatencyMs": {
+        "mean": 457.3,
+        "p50": 463,
+        "p90": 483,
+        "p99": 484,
+        "max": 484
+      }
+    }
+  ]
+}

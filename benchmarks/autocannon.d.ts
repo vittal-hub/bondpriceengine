@@ -37,6 +37,9 @@ declare module 'autocannon' {
       throughput: Histogram;
     }
   }
-  function autocannon(options: autocannon.Options, callback: (error: Error | null, result: autocannon.Result) => void): unknown;
+  function autocannon(
+    options: autocannon.Options,
+    callback: (error: Error | null, result: autocannon.Result) => void,
+  ): { on(event: 'response', listener: () => void): void };
   export default autocannon;
 }

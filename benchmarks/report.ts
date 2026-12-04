@@ -40,8 +40,17 @@ if (http) {
   for (const r of http.results) {
     lines.push(`| ${r.mode} | ${fmt(r.items)} | ${fmt(r.requests)} | ${fmt(r.itemsPerSec)} | ${r.requestLatencyMs.p50} ms | ${r.requestLatencyMs.p99} ms | ${r.non2xx} |`);
   }
-  lines.push('');
+  lines.push('', 'Rows with 100 items finish in well under a second and are noisy; the 10,000-item rows are the reliable ones.', '');
 }
+
+lines.push(
+  '## How to read these numbers',
+  '',
+  '- Laptop CPUs throttle hard on battery. Run on AC power in the highest-performance power mode, with nothing else heavy running.',
+  '- `ytm` and `curve` are capped at 500 bonds per size, because each costs several full valuations.',
+  '- Worker speed-up is limited by the CPU power budget: under all-core load each item costs more CPU time (see docs/AI_AUDIT_LOG.md #9).',
+  '',
+);
 
 writeFileSync(new URL('REPORT.md', RESULTS_DIR), lines.join('\n'));
 console.log(lines.join('\n'));

@@ -1,0 +1,141 @@
+{
+  "benchmark": "batch throughput vs worker threads",
+  "environment": {
+    "node": "v22.21.0",
+    "platform": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "logicalCpus": 12,
+    "totalMemoryGb": 15.7,
+    "containerized": false,
+    "recordedAt": "2026-12-04T09:03:12.859Z"
+  },
+  "config": {
+    "itemsPerBatch": 10000,
+    "runs": 3,
+    "scheduleCache": "disabled (every bond priced cold)",
+    "method": "YIELD",
+    "bondGenerator": "randomBonds(seed=99)"
+  },
+  "results": [
+    {
+      "threads": 0,
+      "label": "inline (main thread)",
+      "runs": [
+        {
+          "wallMs": 8796.2,
+          "throughputPerSec": 1137
+        },
+        {
+          "wallMs": 8946.1,
+          "throughputPerSec": 1118
+        },
+        {
+          "wallMs": 9702.5,
+          "throughputPerSec": 1031
+        }
+      ],
+      "medianThroughputPerSec": 1118,
+      "speedupVsInline": 1
+    },
+    {
+      "threads": 1,
+      "label": "1 worker thread",
+      "runs": [
+        {
+          "wallMs": 10325.9,
+          "throughputPerSec": 968
+        },
+        {
+          "wallMs": 10222.1,
+          "throughputPerSec": 978
+        },
+        {
+          "wallMs": 10424,
+          "throughputPerSec": 959
+        }
+      ],
+      "medianThroughputPerSec": 968,
+      "speedupVsInline": 0.87
+    },
+    {
+      "threads": 2,
+      "label": "2 worker threads",
+      "runs": [
+        {
+          "wallMs": 6417,
+          "throughputPerSec": 1558
+        },
+        {
+          "wallMs": 6135.4,
+          "throughputPerSec": 1630
+        },
+        {
+          "wallMs": 6048.4,
+          "throughputPerSec": 1653
+        }
+      ],
+      "medianThroughputPerSec": 1630,
+      "speedupVsInline": 1.46
+    },
+    {
+      "threads": 4,
+      "label": "4 worker threads",
+      "runs": [
+        {
+          "wallMs": 4436,
+          "throughputPerSec": 2254
+        },
+        {
+          "wallMs": 4017.8,
+          "throughputPerSec": 2489
+        },
+        {
+          "wallMs": 4126.9,
+          "throughputPerSec": 2423
+        }
+      ],
+      "medianThroughputPerSec": 2423,
+      "speedupVsInline": 2.17
+    },
+    {
+      "threads": 8,
+      "label": "8 worker threads",
+      "runs": [
+        {
+          "wallMs": 3199,
+          "throughputPerSec": 3126
+        },
+        {
+          "wallMs": 3039.7,
+          "throughputPerSec": 3290
+        },
+        {
+          "wallMs": 3091,
+          "throughputPerSec": 3235
+        }
+      ],
+      "medianThroughputPerSec": 3235,
+      "speedupVsInline": 2.89
+    },
+    {
+      "threads": 12,
+      "label": "12 worker threads",
+      "runs": [
+        {
+          "wallMs": 3239.6,
+          "throughputPerSec": 3087
+        },
+        {
+          "wallMs": 3664.5,
+          "throughputPerSec": 2729
+        },
+        {
+          "wallMs": 2878.1,
+          "throughputPerSec": 3474
+        }
+      ],
+      "medianThroughputPerSec": 3087,
+      "speedupVsInline": 2.76
+    }
+  ]
+}

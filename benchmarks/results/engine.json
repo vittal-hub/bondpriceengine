@@ -1,0 +1,1053 @@
+{
+  "benchmark": "engine (single thread, in-process)",
+  "environment": {
+    "node": "v22.21.0",
+    "platform": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "logicalCpus": 12,
+    "totalMemoryGb": 15.7,
+    "containerized": false,
+    "recordedAt": "2026-12-04T09:06:24.527Z"
+  },
+  "config": {
+    "runsPerScenario": 5,
+    "warmupMs": 1500,
+    "settlement": "2026-12-07",
+    "bondGenerator": "benchmarks/lib.ts randomBonds(seed=42)",
+    "precision": "34 significant digits"
+  },
+  "results": [
+    {
+      "scenario": "yield-cold",
+      "items": 100,
+      "runs": [
+        {
+          "wallMs": 68.5,
+          "throughputPerSec": 1460,
+          "cpuMs": 62,
+          "heapDeltaMb": 5.2,
+          "latency": {
+            "n": 100,
+            "meanMicros": 683.5,
+            "p50Micros": 567.7,
+            "p95Micros": 2111.1,
+            "p99Micros": 2846.9,
+            "maxMicros": 2918.2
+          }
+        },
+        {
+          "wallMs": 59.4,
+          "throughputPerSec": 1683,
+          "cpuMs": 63,
+          "heapDeltaMb": 15.6,
+          "latency": {
+            "n": 100,
+            "meanMicros": 593.6,
+            "p50Micros": 496.2,
+            "p95Micros": 1107.6,
+            "p99Micros": 2264,
+            "maxMicros": 2627.2
+          }
+        },
+        {
+          "wallMs": 61.7,
+          "throughputPerSec": 1621,
+          "cpuMs": 62,
+          "heapDeltaMb": 5,
+          "latency": {
+            "n": 100,
+            "meanMicros": 616.2,
+            "p50Micros": 495,
+            "p95Micros": 1114.4,
+            "p99Micros": 3086.9,
+            "maxMicros": 3524.4
+          }
+        },
+        {
+          "wallMs": 68.4,
+          "throughputPerSec": 1462,
+          "cpuMs": 125,
+          "heapDeltaMb": -105.6,
+          "latency": {
+            "n": 100,
+            "meanMicros": 683.6,
+            "p50Micros": 479.9,
+            "p95Micros": 1365.4,
+            "p99Micros": 4354,
+            "maxMicros": 6872.5
+          }
+        },
+        {
+          "wallMs": 60.7,
+          "throughputPerSec": 1649,
+          "cpuMs": 63,
+          "heapDeltaMb": 14.7,
+          "latency": {
+            "n": 100,
+            "meanMicros": 605.2,
+            "p50Micros": 475,
+            "p95Micros": 1157.1,
+            "p99Micros": 2688.8,
+            "maxMicros": 3294.4
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 1621,
+        "p50Micros": 495,
+        "p95Micros": 1157.1,
+        "p99Micros": 2846.9
+      },
+      "spread": {
+        "throughputMin": 1460,
+        "throughputMax": 1683
+      }
+    },
+    {
+      "scenario": "yield-cached",
+      "items": 100,
+      "runs": [
+        {
+          "wallMs": 50.7,
+          "throughputPerSec": 1974,
+          "cpuMs": 110,
+          "heapDeltaMb": 4.8,
+          "latency": {
+            "n": 100,
+            "meanMicros": 505.9,
+            "p50Micros": 422.9,
+            "p95Micros": 1131.1,
+            "p99Micros": 1821.4,
+            "maxMicros": 2587.1
+          }
+        },
+        {
+          "wallMs": 47,
+          "throughputPerSec": 2129,
+          "cpuMs": 46,
+          "heapDeltaMb": 4.9,
+          "latency": {
+            "n": 100,
+            "meanMicros": 469.1,
+            "p50Micros": 360.8,
+            "p95Micros": 946.8,
+            "p99Micros": 2046.9,
+            "maxMicros": 2145.2
+          }
+        },
+        {
+          "wallMs": 48.3,
+          "throughputPerSec": 2069,
+          "cpuMs": 47,
+          "heapDeltaMb": 4.9,
+          "latency": {
+            "n": 100,
+            "meanMicros": 482.7,
+            "p50Micros": 380.7,
+            "p95Micros": 895.9,
+            "p99Micros": 1917.3,
+            "maxMicros": 3154.1
+          }
+        },
+        {
+          "wallMs": 44.8,
+          "throughputPerSec": 2230,
+          "cpuMs": 47,
+          "heapDeltaMb": 4.9,
+          "latency": {
+            "n": 100,
+            "meanMicros": 447.9,
+            "p50Micros": 358.2,
+            "p95Micros": 941.4,
+            "p99Micros": 1681.6,
+            "maxMicros": 1938.8
+          }
+        },
+        {
+          "wallMs": 51.7,
+          "throughputPerSec": 1935,
+          "cpuMs": 63,
+          "heapDeltaMb": -9.2,
+          "latency": {
+            "n": 100,
+            "meanMicros": 516.2,
+            "p50Micros": 414.1,
+            "p95Micros": 1146.3,
+            "p99Micros": 2444.9,
+            "maxMicros": 3248.5
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 2069,
+        "p50Micros": 380.7,
+        "p95Micros": 946.8,
+        "p99Micros": 1917.3
+      },
+      "spread": {
+        "throughputMin": 1935,
+        "throughputMax": 2230
+      }
+    },
+    {
+      "scenario": "ytm",
+      "items": 100,
+      "runs": [
+        {
+          "wallMs": 170.2,
+          "throughputPerSec": 587,
+          "cpuMs": 172,
+          "heapDeltaMb": 12.5,
+          "latency": {
+            "n": 100,
+            "meanMicros": 1701.2,
+            "p50Micros": 1356.7,
+            "p95Micros": 4025.6,
+            "p99Micros": 5281.3,
+            "maxMicros": 5353.3
+          }
+        },
+        {
+          "wallMs": 169.7,
+          "throughputPerSec": 589,
+          "cpuMs": 156,
+          "heapDeltaMb": -1.9,
+          "latency": {
+            "n": 100,
+            "meanMicros": 1695.6,
+            "p50Micros": 1432.7,
+            "p95Micros": 3189.4,
+            "p99Micros": 4369.9,
+            "maxMicros": 6822.4
+          }
+        },
+        {
+          "wallMs": 209.1,
+          "throughputPerSec": 478,
+          "cpuMs": 219,
+          "heapDeltaMb": 12.5,
+          "latency": {
+            "n": 100,
+            "meanMicros": 2088.7,
+            "p50Micros": 1515.9,
+            "p95Micros": 5581.2,
+            "p99Micros": 6655.6,
+            "maxMicros": 9069.4
+          }
+        },
+        {
+          "wallMs": 164.7,
+          "throughputPerSec": 607,
+          "cpuMs": 156,
+          "heapDeltaMb": 12.1,
+          "latency": {
+            "n": 100,
+            "meanMicros": 1645.8,
+            "p50Micros": 1294,
+            "p95Micros": 3481.8,
+            "p99Micros": 4735,
+            "maxMicros": 5021
+          }
+        },
+        {
+          "wallMs": 172.4,
+          "throughputPerSec": 580,
+          "cpuMs": 157,
+          "heapDeltaMb": -1.9,
+          "latency": {
+            "n": 100,
+            "meanMicros": 1722.2,
+            "p50Micros": 1463.3,
+            "p95Micros": 3641.7,
+            "p99Micros": 4284.9,
+            "maxMicros": 4309.1
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 587,
+        "p50Micros": 1432.7,
+        "p95Micros": 3641.7,
+        "p99Micros": 4735
+      },
+      "spread": {
+        "throughputMin": 478,
+        "throughputMax": 607
+      }
+    },
+    {
+      "scenario": "curve",
+      "items": 100,
+      "runs": [
+        {
+          "wallMs": 539.6,
+          "throughputPerSec": 185,
+          "cpuMs": 625,
+          "heapDeltaMb": 26.6,
+          "latency": {
+            "n": 100,
+            "meanMicros": 5393.7,
+            "p50Micros": 3595.3,
+            "p95Micros": 13830.7,
+            "p99Micros": 18068.2,
+            "maxMicros": 23915.6
+          }
+        },
+        {
+          "wallMs": 574.7,
+          "throughputPerSec": 174,
+          "cpuMs": 547,
+          "heapDeltaMb": 13.3,
+          "latency": {
+            "n": 100,
+            "meanMicros": 5743.9,
+            "p50Micros": 4090,
+            "p95Micros": 15791.9,
+            "p99Micros": 21795.1,
+            "maxMicros": 25824.7
+          }
+        },
+        {
+          "wallMs": 489.7,
+          "throughputPerSec": 204,
+          "cpuMs": 484,
+          "heapDeltaMb": 26.6,
+          "latency": {
+            "n": 100,
+            "meanMicros": 4895.4,
+            "p50Micros": 3502.2,
+            "p95Micros": 12146,
+            "p99Micros": 20927.6,
+            "maxMicros": 35297.4
+          }
+        },
+        {
+          "wallMs": 468.9,
+          "throughputPerSec": 213,
+          "cpuMs": 484,
+          "heapDeltaMb": -79.5,
+          "latency": {
+            "n": 100,
+            "meanMicros": 4686.3,
+            "p50Micros": 3798.4,
+            "p95Micros": 12117.9,
+            "p99Micros": 14094.7,
+            "maxMicros": 14915.7
+          }
+        },
+        {
+          "wallMs": 527.4,
+          "throughputPerSec": 190,
+          "cpuMs": 532,
+          "heapDeltaMb": 13.1,
+          "latency": {
+            "n": 100,
+            "meanMicros": 5271.8,
+            "p50Micros": 3902.3,
+            "p95Micros": 15090.5,
+            "p99Micros": 15890.2,
+            "maxMicros": 16044.9
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 190,
+        "p50Micros": 3798.4,
+        "p95Micros": 13830.7,
+        "p99Micros": 18068.2
+      },
+      "spread": {
+        "throughputMin": 174,
+        "throughputMax": 213
+      }
+    },
+    {
+      "scenario": "yield-cold",
+      "items": 1000,
+      "runs": [
+        {
+          "wallMs": 684.7,
+          "throughputPerSec": 1460,
+          "cpuMs": 875,
+          "heapDeltaMb": 98.8,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 684,
+            "p50Micros": 481.7,
+            "p95Micros": 1837.3,
+            "p99Micros": 3802.4,
+            "maxMicros": 5083.1
+          }
+        },
+        {
+          "wallMs": 651.2,
+          "throughputPerSec": 1536,
+          "cpuMs": 1016,
+          "heapDeltaMb": -222,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 650.6,
+            "p50Micros": 446.8,
+            "p95Micros": 1432.1,
+            "p99Micros": 3571.6,
+            "maxMicros": 36001.5
+          }
+        },
+        {
+          "wallMs": 658.8,
+          "throughputPerSec": 1518,
+          "cpuMs": 702,
+          "heapDeltaMb": 99,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 658.2,
+            "p50Micros": 470.1,
+            "p95Micros": 1752.6,
+            "p99Micros": 3584.1,
+            "maxMicros": 4479.4
+          }
+        },
+        {
+          "wallMs": 612.5,
+          "throughputPerSec": 1633,
+          "cpuMs": 751,
+          "heapDeltaMb": 99,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 612,
+            "p50Micros": 450.7,
+            "p95Micros": 1403.3,
+            "p99Micros": 3267.4,
+            "maxMicros": 4067
+          }
+        },
+        {
+          "wallMs": 659.3,
+          "throughputPerSec": 1517,
+          "cpuMs": 953,
+          "heapDeltaMb": -220.6,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 658.6,
+            "p50Micros": 456.6,
+            "p95Micros": 1661,
+            "p99Micros": 3390.3,
+            "maxMicros": 27920.4
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 1518,
+        "p50Micros": 456.6,
+        "p95Micros": 1661,
+        "p99Micros": 3571.6
+      },
+      "spread": {
+        "throughputMin": 1460,
+        "throughputMax": 1633
+      }
+    },
+    {
+      "scenario": "yield-cached",
+      "items": 1000,
+      "runs": [
+        {
+          "wallMs": 434.4,
+          "throughputPerSec": 2302,
+          "cpuMs": 469,
+          "heapDeltaMb": 26.8,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 434,
+            "p50Micros": 331.9,
+            "p95Micros": 926.1,
+            "p99Micros": 2419.9,
+            "maxMicros": 3626.5
+          }
+        },
+        {
+          "wallMs": 462.2,
+          "throughputPerSec": 2163,
+          "cpuMs": 484,
+          "heapDeltaMb": 13.2,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 461.7,
+            "p50Micros": 353.5,
+            "p95Micros": 1037.7,
+            "p99Micros": 2467.4,
+            "maxMicros": 3857
+          }
+        },
+        {
+          "wallMs": 481,
+          "throughputPerSec": 2079,
+          "cpuMs": 500,
+          "heapDeltaMb": 27.2,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 480.5,
+            "p50Micros": 350,
+            "p95Micros": 1115.1,
+            "p99Micros": 2778.1,
+            "maxMicros": 4210
+          }
+        },
+        {
+          "wallMs": 524.5,
+          "throughputPerSec": 1906,
+          "cpuMs": 500,
+          "heapDeltaMb": 13.5,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 523.7,
+            "p50Micros": 387.4,
+            "p95Micros": 1284.3,
+            "p99Micros": 2564.9,
+            "maxMicros": 4222.9
+          }
+        },
+        {
+          "wallMs": 452.4,
+          "throughputPerSec": 2211,
+          "cpuMs": 453,
+          "heapDeltaMb": 27.2,
+          "latency": {
+            "n": 1000,
+            "meanMicros": 451.9,
+            "p50Micros": 341.8,
+            "p95Micros": 1012.4,
+            "p99Micros": 2596.3,
+            "maxMicros": 3686.4
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 2163,
+        "p50Micros": 350,
+        "p95Micros": 1037.7,
+        "p99Micros": 2564.9
+      },
+      "spread": {
+        "throughputMin": 1906,
+        "throughputMax": 2302
+      }
+    },
+    {
+      "scenario": "ytm",
+      "items": 500,
+      "runs": [
+        {
+          "wallMs": 896.8,
+          "throughputPerSec": 558,
+          "cpuMs": 891,
+          "heapDeltaMb": 34.3,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1792.2,
+            "p50Micros": 1413.4,
+            "p95Micros": 4085.9,
+            "p99Micros": 5476.7,
+            "maxMicros": 7244.3
+          }
+        },
+        {
+          "wallMs": 808.4,
+          "throughputPerSec": 618,
+          "cpuMs": 938,
+          "heapDeltaMb": 33.9,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1615.9,
+            "p50Micros": 1293.5,
+            "p95Micros": 3562,
+            "p99Micros": 5328.9,
+            "maxMicros": 6131.6
+          }
+        },
+        {
+          "wallMs": 854,
+          "throughputPerSec": 585,
+          "cpuMs": 827,
+          "heapDeltaMb": 33.8,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1706.8,
+            "p50Micros": 1367.4,
+            "p95Micros": 3941.1,
+            "p99Micros": 5573.4,
+            "maxMicros": 6832.6
+          }
+        },
+        {
+          "wallMs": 840.6,
+          "throughputPerSec": 595,
+          "cpuMs": 844,
+          "heapDeltaMb": 19.9,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1679.9,
+            "p50Micros": 1351,
+            "p95Micros": 4099.8,
+            "p99Micros": 5209.2,
+            "maxMicros": 6870.1
+          }
+        },
+        {
+          "wallMs": 844.1,
+          "throughputPerSec": 592,
+          "cpuMs": 907,
+          "heapDeltaMb": 33.5,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1687.1,
+            "p50Micros": 1406,
+            "p95Micros": 3667.8,
+            "p99Micros": 5232.9,
+            "maxMicros": 5756.9
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 592,
+        "p50Micros": 1367.4,
+        "p95Micros": 3941.1,
+        "p99Micros": 5328.9
+      },
+      "spread": {
+        "throughputMin": 558,
+        "throughputMax": 618
+      }
+    },
+    {
+      "scenario": "curve",
+      "items": 500,
+      "runs": [
+        {
+          "wallMs": 2584.6,
+          "throughputPerSec": 193,
+          "cpuMs": 2797,
+          "heapDeltaMb": -196.7,
+          "latency": {
+            "n": 500,
+            "meanMicros": 5166.5,
+            "p50Micros": 3710.3,
+            "p95Micros": 14168.2,
+            "p99Micros": 18733.6,
+            "maxMicros": 41234.8
+          }
+        },
+        {
+          "wallMs": 2471.4,
+          "throughputPerSec": 202,
+          "cpuMs": 2719,
+          "heapDeltaMb": 107.5,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4940.3,
+            "p50Micros": 3989.5,
+            "p95Micros": 12713,
+            "p99Micros": 16740.7,
+            "maxMicros": 23345.7
+          }
+        },
+        {
+          "wallMs": 2419,
+          "throughputPerSec": 207,
+          "cpuMs": 2469,
+          "heapDeltaMb": 120.9,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4835.6,
+            "p50Micros": 3432.1,
+            "p95Micros": 13110.7,
+            "p99Micros": 17221,
+            "maxMicros": 21912.3
+          }
+        },
+        {
+          "wallMs": 2473.4,
+          "throughputPerSec": 202,
+          "cpuMs": 3124,
+          "heapDeltaMb": -215.2,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4944.5,
+            "p50Micros": 3629.3,
+            "p95Micros": 13385.8,
+            "p99Micros": 16365.8,
+            "maxMicros": 31610.8
+          }
+        },
+        {
+          "wallMs": 2375.8,
+          "throughputPerSec": 210,
+          "cpuMs": 2485,
+          "heapDeltaMb": 120.1,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4749.2,
+            "p50Micros": 3641.4,
+            "p95Micros": 12572.1,
+            "p99Micros": 16785.3,
+            "maxMicros": 20256.4
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 202,
+        "p50Micros": 3641.4,
+        "p95Micros": 13110.7,
+        "p99Micros": 16785.3
+      },
+      "spread": {
+        "throughputMin": 193,
+        "throughputMax": 210
+      }
+    },
+    {
+      "scenario": "yield-cold",
+      "items": 10000,
+      "runs": [
+        {
+          "wallMs": 6837.4,
+          "throughputPerSec": 1463,
+          "cpuMs": 9203,
+          "heapDeltaMb": 995.2,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 683.2,
+            "p50Micros": 444,
+            "p95Micros": 1398,
+            "p99Micros": 5672.8,
+            "maxMicros": 8641.2
+          }
+        },
+        {
+          "wallMs": 7283.1,
+          "throughputPerSec": 1373,
+          "cpuMs": 9484,
+          "heapDeltaMb": -657,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 727.7,
+            "p50Micros": 452.1,
+            "p95Micros": 1504.4,
+            "p99Micros": 6492.4,
+            "maxMicros": 167904.7
+          }
+        },
+        {
+          "wallMs": 6562.7,
+          "throughputPerSec": 1524,
+          "cpuMs": 7578,
+          "heapDeltaMb": 994,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 655.7,
+            "p50Micros": 419.1,
+            "p95Micros": 1339.8,
+            "p99Micros": 5660.8,
+            "maxMicros": 9212.8
+          }
+        },
+        {
+          "wallMs": 6576.6,
+          "throughputPerSec": 1521,
+          "cpuMs": 8375,
+          "heapDeltaMb": -655,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 657.5,
+            "p50Micros": 412,
+            "p95Micros": 1279.4,
+            "p99Micros": 5208.7,
+            "maxMicros": 322489.9
+          }
+        },
+        {
+          "wallMs": 6780.7,
+          "throughputPerSec": 1475,
+          "cpuMs": 8594,
+          "heapDeltaMb": -666.2,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 677.9,
+            "p50Micros": 412.2,
+            "p95Micros": 1290.6,
+            "p99Micros": 5985.1,
+            "maxMicros": 247515.9
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 1475,
+        "p50Micros": 419.1,
+        "p95Micros": 1339.8,
+        "p99Micros": 5672.8
+      },
+      "spread": {
+        "throughputMin": 1373,
+        "throughputMax": 1524
+      }
+    },
+    {
+      "scenario": "yield-cached",
+      "items": 10000,
+      "runs": [
+        {
+          "wallMs": 4696.7,
+          "throughputPerSec": 2129,
+          "cpuMs": 4844,
+          "heapDeltaMb": 194.3,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 469.2,
+            "p50Micros": 336,
+            "p95Micros": 1016.9,
+            "p99Micros": 3449.6,
+            "maxMicros": 6126.7
+          }
+        },
+        {
+          "wallMs": 4554.3,
+          "throughputPerSec": 2196,
+          "cpuMs": 4547,
+          "heapDeltaMb": 193.8,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 455.3,
+            "p50Micros": 322.4,
+            "p95Micros": 950.1,
+            "p99Micros": 3772,
+            "maxMicros": 7230.6
+          }
+        },
+        {
+          "wallMs": 5052.3,
+          "throughputPerSec": 1979,
+          "cpuMs": 5233,
+          "heapDeltaMb": 208.4,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 504.8,
+            "p50Micros": 349.6,
+            "p95Micros": 1074.3,
+            "p99Micros": 4292.4,
+            "maxMicros": 8196.3
+          }
+        },
+        {
+          "wallMs": 4709.8,
+          "throughputPerSec": 2123,
+          "cpuMs": 4845,
+          "heapDeltaMb": 206.3,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 470.8,
+            "p50Micros": 322.8,
+            "p95Micros": 936.4,
+            "p99Micros": 4567.2,
+            "maxMicros": 6623
+          }
+        },
+        {
+          "wallMs": 5036.3,
+          "throughputPerSec": 1986,
+          "cpuMs": 5156,
+          "heapDeltaMb": 194.5,
+          "latency": {
+            "n": 10000,
+            "meanMicros": 503.4,
+            "p50Micros": 335.7,
+            "p95Micros": 1015.6,
+            "p99Micros": 5079.3,
+            "maxMicros": 10794.1
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 2123,
+        "p50Micros": 335.7,
+        "p95Micros": 1015.6,
+        "p99Micros": 4292.4
+      },
+      "spread": {
+        "throughputMin": 1979,
+        "throughputMax": 2196
+      }
+    },
+    {
+      "scenario": "ytm",
+      "items": 500,
+      "runs": [
+        {
+          "wallMs": 944.7,
+          "throughputPerSec": 529,
+          "cpuMs": 922,
+          "heapDeltaMb": 33.7,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1888.7,
+            "p50Micros": 1313.3,
+            "p95Micros": 6487.4,
+            "p99Micros": 8576.8,
+            "maxMicros": 9886.5
+          }
+        },
+        {
+          "wallMs": 911,
+          "throughputPerSec": 549,
+          "cpuMs": 954,
+          "heapDeltaMb": 33.4,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1821.1,
+            "p50Micros": 1280.7,
+            "p95Micros": 6117.8,
+            "p99Micros": 7303,
+            "maxMicros": 9521.8
+          }
+        },
+        {
+          "wallMs": 884.1,
+          "throughputPerSec": 566,
+          "cpuMs": 968,
+          "heapDeltaMb": 33.5,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1767.2,
+            "p50Micros": 1234.6,
+            "p95Micros": 6200.6,
+            "p99Micros": 7475.9,
+            "maxMicros": 8806.7
+          }
+        },
+        {
+          "wallMs": 868.1,
+          "throughputPerSec": 576,
+          "cpuMs": 937,
+          "heapDeltaMb": 32.9,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1735.8,
+            "p50Micros": 1227.2,
+            "p95Micros": 6322.8,
+            "p99Micros": 7387.4,
+            "maxMicros": 8268.2
+          }
+        },
+        {
+          "wallMs": 944.4,
+          "throughputPerSec": 529,
+          "cpuMs": 907,
+          "heapDeltaMb": 33.3,
+          "latency": {
+            "n": 500,
+            "meanMicros": 1888.5,
+            "p50Micros": 1304.4,
+            "p95Micros": 6313.1,
+            "p99Micros": 8508.9,
+            "maxMicros": 11804.2
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 549,
+        "p50Micros": 1280.7,
+        "p95Micros": 6313.1,
+        "p99Micros": 7475.9
+      },
+      "spread": {
+        "throughputMin": 529,
+        "throughputMax": 576
+      }
+    },
+    {
+      "scenario": "curve",
+      "items": 500,
+      "runs": [
+        {
+          "wallMs": 2572,
+          "throughputPerSec": 194,
+          "cpuMs": 2563,
+          "heapDeltaMb": 107.3,
+          "latency": {
+            "n": 500,
+            "meanMicros": 5142.2,
+            "p50Micros": 3080.5,
+            "p95Micros": 14536,
+            "p99Micros": 17593.7,
+            "maxMicros": 20181.1
+          }
+        },
+        {
+          "wallMs": 2516.2,
+          "throughputPerSec": 199,
+          "cpuMs": 3124,
+          "heapDeltaMb": -1552.1,
+          "latency": {
+            "n": 500,
+            "meanMicros": 5031.9,
+            "p50Micros": 3281,
+            "p95Micros": 12103.5,
+            "p99Micros": 15876.3,
+            "maxMicros": 243701.2
+          }
+        },
+        {
+          "wallMs": 2197.3,
+          "throughputPerSec": 228,
+          "cpuMs": 2234,
+          "heapDeltaMb": 120.9,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4394,
+            "p50Micros": 3078.9,
+            "p95Micros": 12343.3,
+            "p99Micros": 13533.1,
+            "maxMicros": 15555.1
+          }
+        },
+        {
+          "wallMs": 2294,
+          "throughputPerSec": 218,
+          "cpuMs": 2345,
+          "heapDeltaMb": 106.5,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4587.3,
+            "p50Micros": 3371.2,
+            "p95Micros": 12358.5,
+            "p99Micros": 14621.7,
+            "maxMicros": 17645.9
+          }
+        },
+        {
+          "wallMs": 2374.1,
+          "throughputPerSec": 211,
+          "cpuMs": 2578,
+          "heapDeltaMb": 119.5,
+          "latency": {
+            "n": 500,
+            "meanMicros": 4747.3,
+            "p50Micros": 3324.6,
+            "p95Micros": 13076.3,
+            "p99Micros": 16513.8,
+            "maxMicros": 20416.7
+          }
+        }
+      ],
+      "median": {
+        "throughputPerSec": 211,
+        "p50Micros": 3281,
+        "p95Micros": 12358.5,
+        "p99Micros": 15876.3
+      },
+      "spread": {
+        "throughputMin": 194,
+        "throughputMax": 228
+      }
+    }
+  ]
+}

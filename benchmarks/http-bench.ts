@@ -37,11 +37,21 @@ const bonds = randomBonds(10_000, 123);
 const yields = randomYields(10_000, 321);
 const body = (i: number) => JSON.stringify({ bond: bonds[i % bonds.length], settlementDate: SETTLEMENT, pricing: { method: 'YIELD', yield: yields[i % yields.length] } });
 
-/** autocannon reports duration in whole-second ticks, so wall time is measured here instead. */
+/**
+ * autocannon only notices it is done on its 1-second ticker, so both its duration and the
+ * time its callback fires are rounded up to whole seconds. Wall time is measured from the
+ * start to the last response instead.
+ */
 function run(options: autocannon.Options): Promise<autocannon.Result & { wallSec: number }> {
   const started = performance.now();
+  let lastResponse = started;
   return new Promise((resolve, reject) => {
-    autocannon(options, (error, result) => (error ? reject(error) : resolve({ ...result, wallSec: (performance.now() - started) / 1000 })));
+    const instance = autocannon(options, (error, result) =>
+      error ? reject(error) : resolve({ ...result, wallSec: (lastResponse - started) / 1000 }),
+    );
+    instance.on('response', () => {
+      lastResponse = performance.now();
+    });
   });
 }
 

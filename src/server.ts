@@ -6,7 +6,13 @@ const config = loadConfig();
 const container = await createContainer(config);
 const app = createApp(container);
 
-const server = app.listen(config.port, config.host, () => {
+// Express 5 passes a listen failure (e.g. EADDRINUSE) to this callback instead of throwing.
+const server = app.listen(config.port, config.host, (error?: Error) => {
+  if (error) {
+    container.logger.fatal({ err: error, port: config.port, host: config.host }, 'could not start HTTP server');
+    void container.close().finally(() => process.exit(1));
+    return;
+  }
   container.logger.info({ port: config.port, host: config.host }, 'bond pricing engine listening');
 });
 
