@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.venv/
+*.log
+.env
+web/node_modules/
+web/dist/
+benchmarks/results/*.tmp.json

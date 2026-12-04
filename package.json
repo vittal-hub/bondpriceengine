@@ -1,0 +1,28 @@
+{
+  "name": "yubi-challenge-bond-pricing",
+  "version": "0.1.0",
+  "description": "Deterministic, high-precision bond pricing engine (Yubi Engineering Campus Challenge - Problem 1)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spike:decimal": "tsx benchmarks/spike-decimal-vs-float.ts",
+    "reference:generate": ".venv/Scripts/python tests/reference/generate_quantlib_fixtures.py"
+  },
+  "dependencies": {
+    "decimal.js": "10.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "fast-check": "4.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
