@@ -18,7 +18,11 @@
     "test:watch": "vitest",
     "spike:decimal": "tsx benchmarks/spike-decimal-vs-float.ts",
     "reference:generate": ".venv/Scripts/python tests/reference/generate_quantlib_fixtures.py",
-    "sample:demand": "tsx scripts/generate-demand-sample.ts"
+    "sample:demand": "tsx scripts/generate-demand-sample.ts",
+    "web:install": "npm --prefix web ci",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "build:all": "npm run build && npm run web:build"
   },
   "dependencies": {
     "decimal.js": "10.6.0",

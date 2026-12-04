@@ -48,7 +48,8 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     scheduleCacheSize: integer('SCHEDULE_CACHE_SIZE', 10_000, 0, 1_000_000),
     seedSampleData: boolean('SEED_SAMPLE_DATA', true),
     logLevel: process.env.LOG_LEVEL ?? 'info',
-    staticDir: process.env.STATIC_DIR ?? '',
+    // The built dashboard; served automatically when the folder exists (set STATIC_DIR='' to disable).
+    staticDir: process.env.STATIC_DIR ?? 'web/dist',
     ...overrides,
   };
 }

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour is a role, defined once per theme; components never use raw hex.
+ * Chart series slots are the validated categorical palette (dataviz reference instance),
+ * stepped separately for the dark surface and re-validated there.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f4f4f1;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --border: #e2e1dc;
+  --grid: #e9e8e3;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --ink-3: #75746f;
+  --accent: #2a78d6;
+  --accent-ink: #ffffff;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --good: #0a7d0a;
+  --critical: #c23232;
+  --critical-bg: #fbeaea;
+  --good-bg: #e7f5e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1a1a19;
+    --surface-2: #242422;
+    --border: #34342f;
+    --grid: #2a2a27;
+    --ink: #f0efec;
+    --ink-2: #c3c2b7;
+    --ink-3: #94938a;
+    --accent: #3987e5;
+    --accent-ink: #ffffff;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --good: #4cc24c;
+    --critical: #ec6b6b;
+    --critical-bg: #3a1f1f;
+    --good-bg: #1d331d;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1a1a19;
+  --surface-2: #242422;
+  --border: #34342f;
+  --grid: #2a2a27;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --ink-3: #94938a;
+  --accent: #3987e5;
+  --accent-ink: #ffffff;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --good: #4cc24c;
+  --critical: #ec6b6b;
+  --critical-bg: #3a1f1f;
+  --good-bg: #1d331d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-critical: var(--critical);
+  --color-critical-bg: var(--critical-bg);
+  --color-good-bg: var(--good-bg);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

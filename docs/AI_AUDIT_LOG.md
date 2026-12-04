@@ -99,3 +99,17 @@ QuantLib parity on 400 random bonds, and benchmarks.
   key, found when posting the file to the compiled server; `description` is now allowed.
 - Vitest's default 10 s hook timeout made the concurrency suite flaky under full parallel
   load (diagnosed from `Hook timed out in 10000ms`); hooks now get 60 s like tests.
+
+### 8. Frontend errors found by type-checking and by looking at rendered pages — Phase 4
+
+- **Outdated library API:** the AI typed the chart tooltip with Recharts 2's
+  `TooltipProps<number, string>`; Recharts 3 passes `TooltipContentProps<ValueType, NameType>`,
+  so the build failed. Fixed with a small structural type for the fields actually read.
+- **Unanticipated default:** Recharts 3 sorts legend entries alphabetically (`itemSorter="value"`),
+  so legends listed "Accrued" before "Clean" and "Duration approximation" before "Exact".
+  Found by screenshotting every page in headless Edge; fixed with `itemSorter={null}`.
+- **Wrong default selection:** the Market data page listed snapshots by storage time, so the
+  older snapshot was selected first; now sorted by market date (`asOf`), newest first.
+- **Review-tool bug:** the AI's screenshot script set the dark theme and then changed only the
+  URL hash, which does not reload the page, so the "dark mode" screenshot was actually light.
+  Spotted by reading the screenshot (toggle still said "Dark"); the script now reloads.

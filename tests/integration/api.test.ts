@@ -37,6 +37,13 @@ describe('system endpoints', () => {
     expect(res.body.calendars.map((c: { id: string }) => c.id)).toEqual(expect.arrayContaining(['NONE', 'WEEKENDS_ONLY', 'IN-SAMPLE']));
   });
 
+  it('serves whitelisted sample files only', async () => {
+    const res = await request(h.app).get('/api/v1/samples/demand-observations').expect(200);
+    expect(res.body.dataSource).toBe('SIMULATED');
+    await request(h.app).get('/api/v1/samples/..%2Fpackage').expect(404);
+    await request(h.app).get('/api/v1/samples/calendars').expect(404);
+  });
+
   it('unknown endpoints return a JSON 404', async () => {
     const res = await request(h.app).get('/api/v1/nope').expect(404);
     expect(res.body.error.code).toBe('NOT_FOUND');

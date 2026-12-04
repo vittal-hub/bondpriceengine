@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type { z } from 'zod';
-import type { Container } from '../container.js';
+import { readSampleJson, type Container } from '../container.js';
 import {
   ACCRUAL_ADJUSTMENTS,
   BUSINESS_DAY_CONVENTIONS,
@@ -168,6 +168,18 @@ export function createApp(container: Container): express.Express {
   });
   api.post('/v1/demand/clearing', async (req, res) => {
     res.json(await elasticity.clearing(validate(clearingRequestSchema, req.body)));
+  });
+
+  // ---- sample data (read-only, whitelisted; all clearly labelled SAMPLE/SIMULATED) ----
+  const SAMPLE_FILES: Record<string, string> = {
+    portfolio: 'portfolio.json',
+    bonds: 'bonds.json',
+    'demand-observations': 'demand-observations.json',
+  };
+  api.get('/v1/samples/:name', (req, res) => {
+    const file = SAMPLE_FILES[req.params.name as string];
+    if (!file) throw new ServiceError('NOT_FOUND', 404, `No sample named '${req.params.name}'`, { available: Object.keys(SAMPLE_FILES) });
+    res.json(readSampleJson(file));
   });
 
   // ---- history ----
